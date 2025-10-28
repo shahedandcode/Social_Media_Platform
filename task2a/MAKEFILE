@@ -1,0 +1,16 @@
+CC = gcc
+CFLAGS = -Wall -Wextra -std=c99 -g
+TARGET = social_media_platform
+SRCS = main.c platform.c post.c comment.c reply.c
+OBJS = $(SRCS:.c=.o)
+HEADERS = platform.h post.h comment.h reply.h
+all: $(TARGET)
+$(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) -o $(TARGET) $(OBJS)
+%.o: %.c $(HEADERS)
+	$(CC) $(CFLAGS) -c $< -o $@
+clean:
+	rm -f $(OBJS) $(TARGET)
+install: $(TARGET)
+	cp $(TARGET) /usr/local/bin/
+.PHONY: all clean install
